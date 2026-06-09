@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immigration Intake | Maple Legal Immigration</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark">ML</span>
+          <span class="logo-text">Maple Legal</span>
+        </div>
+        <a href="admin.html" class="header-link">Team Portal</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Progress -->
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">Step 1 of 6</p>
+      </div>
+
+      <!-- Form -->
+      <form id="intakeForm" class="form-card" novalidate>
+        <!-- Step 1: Personal Info -->
+        <section class="step active" data-step="1">
+          <h1 class="step-title">Let's get started</h1>
+          <p class="step-subtitle">Tell us a bit about yourself so we can assist with your immigration matter.</p>
+
+          <div class="field-group">
+            <label for="fullName">Full legal name</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Jane Doe" autocomplete="name">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" required placeholder="jane@example.com" autocomplete="email">
+            </div>
+            <div class="field-group">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+1 (416) 555-0123" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="dateOfBirth">Date of birth</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+          </div>
+        </section>
+
+        <!-- Step 2: Nationality & Residence -->
+        <section class="step" data-step="2">
+          <h1 class="step-title">Background</h1>
+          <p class="step-subtitle">Help us understand your citizenship and where you currently live.</p>
+
+          <div class="field-group">
+            <label for="nationality">Country of citizenship</label>
+            <select id="nationality" name="nationality" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="countryOfBirth">Country of birth</label>
+            <select id="countryOfBirth" name="countryOfBirth" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="currentCountry">Current country of residence</label>
+            <select id="currentCountry" name="currentCountry" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="currentStatus">Current immigration status in Canada (if applicable)</label>
+            <select id="currentStatus" name="currentStatus">
+              <option value="">Not in Canada / N/A</option>
+              <option value="visitor">Visitor</option>
+              <option value="study">Study permit holder</option>
+              <option value="work">Work permit holder</option>
+              <option value="pr">Permanent resident</option>
+              <option value="citizen">Canadian citizen</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Step 3: Program Interest -->
+        <section class="step" data-step="3">
+          <h1 class="step-title">What are you seeking?</h1>
+          <p class="step-subtitle">Select the immigration pathway that best describes your situation.</p>
+
+          <div class="choice-grid" role="radiogroup" aria-label="Immigration program">
+            <label class="choice-card">
+              <input type="radio" name="program" value="express-entry" required>
+              <span class="choice-icon">🍁</span>
+              <span class="choice-label">Express Entry</span>
+              <span class="choice-desc">Skilled worker permanent residence</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="program" value="family">
+              <span class="choice-icon">👨‍👩‍👧</span>
+              <span class="choice-label">Family Sponsorship</span>
+              <span class="choice-desc">Sponsor or be sponsored by family</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="program" value="study">
+              <span class="choice-icon">🎓</span>
+              <span class="choice-label">Study Permit</span>
+              <span class="choice-desc">Study at a Canadian institution</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="program" value="work">
+              <span class="choice-icon">💼</span>
+              <span class="choice-label">Work Permit</span>
+              <span class="choice-desc">Temporary or employer-specific work</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="program" value="other">
+              <span class="choice-icon">📋</span>
+              <span class="choice-label">Other / Unsure</span>
+              <span class="choice-desc">We'll help you explore options</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 4: Education -->
+        <section class="step" data-step="4">
+          <h1 class="step-title">Education</h1>
+          <p class="step-subtitle">Your highest level of completed education.</p>
+
+          <div class="field-group">
+            <label for="education">Highest education level</label>
+            <select id="education" name="education" required>
+              <option value="">Select level</option>
+              <option value="high-school">High school diploma</option>
+              <option value="certificate">Certificate / Diploma (1–2 years)</option>
+              <option value="bachelor">Bachelor's degree</option>
+              <option value="master">Master's degree</option>
+              <option value="doctorate">Doctorate (PhD)</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="fieldOfStudy">Field of study</label>
+            <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="e.g. Computer Science, Nursing">
+          </div>
+
+          <!-- Conditional: Study permit -->
+          <div class="conditional-block" data-show-when="program:study">
+            <div class="field-group">
+              <label for="intendedProgram">Intended program of study in Canada</label>
+              <input type="text" id="intendedProgram" name="intendedProgram" placeholder="e.g. MBA at University of Toronto">
+            </div>
+            <div class="field-group">
+              <label for="intendedStart">Intended start date</label>
+              <input type="month" id="intendedStart" name="intendedStart">
+            </div>
+          </div>
+
+          <!-- Conditional: Family sponsorship -->
+          <div class="conditional-block" data-show-when="program:family">
+            <div class="field-group">
+              <label for="sponsorRelation">Relationship to sponsor in Canada</label>
+              <select id="sponsorRelation" name="sponsorRelation">
+                <option value="">Select relationship</option>
+                <option value="spouse">Spouse / Common-law partner</option>
+                <option value="parent">Parent</option>
+                <option value="child">Child</option>
+                <option value="sibling">Sibling</option>
+                <option value="grandparent">Grandparent</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sponsorStatus">Sponsor's status in Canada</label>
+              <select id="sponsorStatus" name="sponsorStatus">
+                <option value="">Select status</option>
+                <option value="citizen">Canadian citizen</option>
+                <option value="pr">Permanent resident</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 5: Language -->
+        <section class="step" data-step="5">
+          <h1 class="step-title">Language proficiency</h1>
+          <p class="step-subtitle">Official language test results help us assess your eligibility.</p>
+
+          <div class="field-group">
+            <label>Have you taken an official language test?</label>
+            <div class="toggle-group" role="radiogroup">
+              <label class="toggle-option">
+                <input type="radio" name="languageTest" value="yes" required>
+                <span>Yes</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="languageTest" value="no">
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="conditional-block" data-show-when="languageTest:yes">
+            <div class="field-group">
+              <label for="testType">Which test?</label>
+              <select id="testType" name="testType">
+                <option value="">Select test</option>
+                <option value="ielts">IELTS (General Training)</option>
+                <option value="celpip">CELPIP-G</option>
+                <option value="tef">TEF Canada (French)</option>
+                <option value="tcf">TCF Canada (French)</option>
+              </select>
+            </div>
+
+            <p class="field-hint">Enter your most recent scores (CLB equivalent if known)</p>
+            <div class="score-grid">
+              <div class="field-group">
+                <label for="scoreListening">Listening</label>
+                <input type="number" id="scoreListening" name="scoreListening" min="0" max="10" step="0.5" placeholder="7.5">
+              </div>
+              <div class="field-group">
+                <label for="scoreReading">Reading</label>
+                <input type="number" id="scoreReading" name="scoreReading" min="0" max="10" step="0.5" placeholder="7.0">
+              </div>
+              <div class="field-group">
+                <label for="scoreWriting">Writing</label>
+                <input type="number" id="scoreWriting" name="scoreWriting" min="0" max="10" step="0.5" placeholder="7.0">
+              </div>
+              <div class="field-group">
+                <label for="scoreSpeaking">Speaking</label>
+                <input type="number" id="scoreSpeaking" name="scoreSpeaking" min="0" max="10" step="0.5" placeholder="7.5">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="testDate">Test date</label>
+              <input type="date" id="testDate" name="testDate">
+            </div>
+          </div>
+
+          <!-- Conditional: Express Entry - work experience -->
+          <div class="conditional-block" data-show-when="program:express-entry">
+            <div class="field-group" style="margin-top: 1.5rem;">
+              <label for="workExperience">Skilled work experience (years)</label>
+              <select id="workExperience" name="workExperience">
+                <option value="">Select</option>
+                <option value="0">Less than 1 year</option>
+                <option value="1">1 year</option>
+                <option value="2">2 years</option>
+                <option value="3">3 years</option>
+                <option value="4">4 years</option>
+                <option value="5+">5+ years</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="nocCode">Primary occupation (NOC title or code, if known)</label>
+              <input type="text" id="nocCode" name="nocCode" placeholder="e.g. Software Developer — 21232">
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 6: Final -->
+        <section class="step" data-step="6">
+          <h1 class="step-title">Almost done</h1>
+          <p class="step-subtitle">Anything else we should know about your situation?</p>
+
+          <div class="field-group">
+            <label for="additionalNotes">Additional details</label>
+            <textarea id="additionalNotes" name="additionalNotes" rows="4" placeholder="Timeline, dependents, previous refusals, or specific questions…"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>I consent to Maple Legal collecting this information for the purpose of assessing my immigration matter. I understand this is not legal advice.</span>
+            </label>
+          </div>
+
+          <div class="summary-preview" id="summaryPreview"></div>
+        </section>
+
+        <!-- Success -->
+        <section class="step success-step" data-step="success">
+          <div class="success-icon">
+            <svg viewBox="0 0 52 52" aria-hidden="true">
+              <circle class="success-circle" cx="26" cy="26" r="25" fill="none"/>
+              <path class="success-check" fill="none" d="M14 27l8 8 16-16"/>
+            </svg>
+          </div>
+          <h1 class="step-title">Thank you</h1>
+          <p class="step-subtitle" id="successMessage">Your intake form has been submitted successfully.</p>
+          <div class="email-notice" id="emailNotice"></div>
+          <p class="success-ref">Reference: <strong id="referenceId"></strong></p>
+          <button type="button" class="btn btn-secondary" onclick="location.reload()">Submit another response</button>
+        </section>
+
+        <!-- Navigation -->
+        <div class="form-nav" id="formNav">
+          <button type="button" class="btn btn-ghost" id="btnBack" disabled>Back</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Continue</button>
+          <button type="submit" class="btn btn-primary hidden" id="btnSubmit">Submit intake</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Maple Legal Immigration. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
